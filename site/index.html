@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Software development portfolio featuring CareerPilot, a private job application workspace.">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>{{NAME}} | {{ROLE}}</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><span aria-hidden="true" class="mark">⌁</span> {{NAME}}</a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#skills">Skills</a>{{CONTACT_NAV}}</nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">{{ROLE}}</p>
+        <h1 id="intro-title">I build tools for <em>real workflows.</em></h1>
+        <p class="lead">I work across Go APIs, MySQL and TypeScript interfaces. My latest project helps job seekers turn a résumé and a list of openings into applications they can review and send.</p>
+        <a class="button" href="#work">View the case study <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="stack-map" aria-label="CareerPilot architecture">
+        <div class="map-title"><span class="map-dot" aria-hidden="true"></span> CareerPilot architecture</div>
+        <ol>
+          <li><span class="layer">Interface</span><strong>Next.js</strong><span class="detail">Profile, saved jobs and résumé review</span></li>
+          <li><span class="layer">API</span><strong>Go</strong><span class="detail">Authentication, job matching and approvals</span></li>
+          <li><span class="layer">Data</span><strong>MySQL</strong><span class="detail">Account-scoped records and durable sessions</span></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="section-heading"><p class="eyebrow">Selected work</p><span class="rule"></span></div>
+      <article class="case">
+        <div class="case-lead">
+          <p class="eyebrow case-type">Full-stack application</p>
+          <h2 id="work-title">CareerPilot</h2>
+          <p>A private job search workspace for finding roles, preparing a targeted résumé and reviewing an application before submitting it.</p>
+          <ul class="tags" aria-label="Technologies"><li>Go</li><li>TypeScript</li><li>Next.js</li><li>MySQL</li></ul>
+          <div class="links">{{REPOSITORY}}</div>
+        </div>
+        <div class="decisions">
+          <h3>Engineering decisions</h3>
+          <dl>
+            <div><dt>Keep imports reviewable</dt><dd>Extract résumé details from a supported file and let the user decide what to apply to their profile.</dd></div>
+            <div><dt>Separate search providers</dt><dd>Use provider adapters to query public job boards, then filter results inside the application.</dd></div>
+            <div><dt>Scope data to the account</dt><dd>Check the signed-in account before loading its workspace. Key usage, saved jobs and résumé versions have separate records.</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills" class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">What I work with</h2>
+      <div class="skill-grid">
+        <div><h3>Backend</h3><p>Go, REST APIs, authentication middleware</p></div>
+        <div><h3>Frontend</h3><p>TypeScript, React, Next.js, responsive CSS</p></div>
+        <div><h3>Data and delivery</h3><p>MySQL, schema migrations, Docker, GitHub Actions</p></div>
+      </div>
+    </section>
+    {{CONTACT}}
+  </main>
+  <footer class="footer wrap"><span>{{NAME}}</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
